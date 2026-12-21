@@ -91,6 +91,11 @@ footer b{color:var(--ink)}
 .legend div{display:flex;align-items:center;gap:7px;margin:3px 0}
 .legend .dot{width:18px;height:18px;font-size:11px}
 .toggle{position:absolute;right:10px;top:10px;z-index:500;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12.5px}
+@media (min-width:901px){
+  .main{flex:none;height:calc(100vh - var(--hh,190px));min-height:460px;grid-template-rows:minmax(0,1fr)}
+  #mapwrap{min-height:0}
+  .side{max-height:none;height:100%;min-height:0}
+}
 @media (max-width:900px){
   .main{grid-template-columns:1fr}
   #mapwrap{min-height:480px;border-right:0;border-bottom:1px solid var(--line)}
@@ -140,7 +145,7 @@ const D = {
   "title": "PL stations crisis map",
   "source_chat": "internal reports",
   "period": "15.12.2026 - 21.12.2026",
-  "checked_at": "2026-12-21T15:44:00Z",
+  "checked_at": "2026-12-21T15:47:00Z",
   "last_report_at": "2026-12-21T11:48:23Z",
   "complaint_rule": "Only station-specific complaints (station code): availability, closure/opening, fuel limits, card not accepted. Shown when 2 or more colleagues in Handlowy PL report the same station problem."
  },
@@ -1003,7 +1008,21 @@ const CITIES = [["Warszawa",52.23,21.01],["Kraków",50.06,19.94],["Łódź",51.7
 const NB = [["Germany",52.0,13.1],["Czechia",50.0,15.2],["Slovakia",49.05,20.2],["Ukraine",50.6,24.9],["Belarus",52.9,24.9],["Lithuania",54.65,24.3],["Kaliningrad (RU)",54.62,21.2],["Baltic Sea",55.0,17.2]];
 
 const map = L.map("map",{zoomControl:true,minZoom:5,maxZoom:14,zoomSnap:.25,attributionControl:false,worldCopyJump:false});
-map.fitBounds([[48.9,13.7],[55.0,25.2]],{padding:[4,4]});
+const PLB = L.latLngBounds([[49.0,14.1],[54.85,24.15]]);
+let userMoved = false, fitting = false;
+function fitPL(){ fitting = true; map.fitBounds(PLB,{padding:[28,28],animate:false}); fitting = false; }
+function layout(){
+  document.documentElement.style.setProperty("--hh", document.querySelector("header").offsetHeight + "px");
+  map.invalidateSize(false);
+  if(!userMoved) fitPL();
+}
+fitPL();
+map.getContainer().addEventListener("wheel",()=>userMoved=true,{passive:true});
+map.on("dragstart",()=>userMoved=true);
+map.on("zoomstart",()=>{ if(!fitting) userMoved=true; });
+window.addEventListener("resize",layout);
+window.addEventListener("load",layout);
+setTimeout(layout,0);
 map.setMaxBounds([[47.5,10.5],[56.5,27.5]]);
 L.polygon(PL,{color:"#8794a3",weight:1.4,fillColor:"#fbfaf6",fillOpacity:1,interactive:false}).addTo(map);
 L.marker([52.4,19.3],{interactive:false,keyboard:false,zIndexOffset:-1000,icon:L.divIcon({className:"plmark",html:"PL",iconSize:[200,120],iconAnchor:[100,60]})}).addTo(map);
