@@ -66,7 +66,7 @@ footer b{color:var(--ink)}
 .mk.cmpb{white-space:nowrap;width:max-content;margin:0 auto;padding:0 8px;font-size:12.5px;height:24px}
 .cmpbox{border-left:3px solid var(--cmp);background:#fff6f0}
 .mk.alt{opacity:.92;box-shadow:0 1px 4px rgba(0,0,0,.35)}
-.mk.alt::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px dashed rgba(31,122,74,.55)}
+
 .mk.new::before{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--closed);animation:pulse 1.8s ease-out infinite}
 .cl{position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:max-content;background:#fff;border:2px solid var(--open);border-radius:12px;padding:3px 8px;box-shadow:0 1px 5px rgba(0,0,0,.4);white-space:nowrap;text-align:center;cursor:pointer;line-height:1.25}
 .cl.hasclosed{border-color:var(--closed)}
@@ -106,6 +106,11 @@ footer b{color:var(--ink)}
   #mapwrap{min-height:480px;border-right:0;border-bottom:1px solid var(--line)}
   .side{max-height:none}
 }
+.pop .alts{margin-top:6px;padding:6px 8px;background:#eef6f1;border-radius:6px}
+.pop .alts div{margin-top:2px}
+.pop .alts.sim{background:#f1f3f5}
+.ln{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:600 11px/1.2 Inter,system-ui,sans-serif;color:#c62f2f;background:#fff;border:1px solid #f0c4c4;border-radius:10px;padding:2px 7px}
+.ln.sim{color:#4b5563;border-color:#d5dae0}
 </style>
 </head>
 <body>
@@ -120,7 +125,6 @@ footer b{color:var(--ink)}
 <div class="main">
   <div id="mapwrap">
     <div id="map" aria-label="Map of Poland with fuel station status"></div>
-    <label class="toggle"><input type="checkbox" id="redir"> Show redirect lines</label>
     <div class="legend">
       <div><span class="dot closed">✕</span> Closed</div>
       <div><span class="dot open">✓</span> Reopened</div>
@@ -139,7 +143,7 @@ footer b{color:var(--ink)}
   </aside>
 </div>
 <footer>
-  <b>How to read this map.</b> Dashed ring = station named as an alternative by the development team. Pulsing = status changed in the last 24 hours. Positions are approximate (nearest town). The map shows only the stations that the development team named in Teams since 15.12.2026. A complaint is shown when two or more colleagues in Handlowy PL report the same problem at one station.
+  <b>How to read this map.</b> Red line = development team recommendation for customers of a station with a problem. Grey line = station with a similar price, shown only where the development team named no alternative. Select a station to see the lines. Pulsing = status changed in the last 24 hours. Positions are approximate (nearest town). The map shows only the stations that the development team named in Teams since 15.12.2026. A complaint is shown when two or more colleagues in Handlowy PL report the same problem at one station.
   <br><b>Update rule.</b> The map is checked every hour and rebuilt after every new station report from the development team or a new repeated complaint.
 </footer>
 </div>
@@ -150,7 +154,7 @@ const D = {
   "title": "PL stations crisis map",
   "source_chat": "internal reports",
   "period": "15.12.2026 - 21.12.2026",
-  "checked_at": "2026-12-21T18:46:00Z",
+  "checked_at": "2026-12-21T18:55:00Z",
   "last_report_at": "2026-12-21T11:48:23Z",
   "complaint_rule": "Only station-specific complaints (station code): availability, closure/opening, fuel limits, card not accepted. Shown when 2 or more colleagues in Handlowy PL report the same station problem."
  },
@@ -251,10 +255,10 @@ const D = {
    "short": "Lukow",
    "name": "Lukow (Lublin region)",
    "center": [
-    51.93,
-    22.38
+    51.87,
+    22.55
    ],
-   "zoom": 10,
+   "zoom": 9,
    "name_pl": "Łuków (lubelskie)"
   },
   {
@@ -262,10 +266,10 @@ const D = {
    "short": "Pogorze",
    "name": "Pogorze (Gdynia area)",
    "center": [
-    54.564,
-    18.482
+    54.545,
+    18.5
    ],
-   "zoom": 10,
+   "zoom": 12,
    "name_pl": "Pogórze (okolice Gdyni)"
   },
   {
@@ -273,11 +277,23 @@ const D = {
    "short": "Radom",
    "name": "Radom",
    "center": [
-    51.403,
-    21.147
+    51.39,
+    21.14
    ],
-   "zoom": 10,
+   "zoom": 12,
    "name_pl": "Radom"
+  },
+  {
+   "id": "starogard",
+   "short": "Starogard Gd.",
+   "short_pl": "Starogard Gd.",
+   "name": "Starogard Gdanski area (Pomerania)",
+   "name_pl": "Okolice Starogardu Gdańskiego (pomorskie)",
+   "center": [
+    53.96,
+    18.55
+   ],
+   "zoom": 11
   }
  ],
  "stations": [
@@ -866,8 +882,8 @@ const D = {
    "region": "lukow",
    "supplier": "",
    "place": "Lukow",
-   "lat": 51.9297,
-   "lon": 22.3807,
+   "lat": 51.925033,
+   "lon": 22.362877,
    "tip": "right",
    "status": "closed",
    "basis": "reported",
@@ -886,20 +902,27 @@ const D = {
     }
    ],
    "action_pl": "Zamknięta do odwołania. Brak wskazanej alternatywy.",
-   "note_pl": ""
+   "note_pl": "",
+   "similar": [
+    "PL4438",
+    "PL41"
+   ]
   },
   {
    "code": "PL4604",
    "region": "pogorze",
    "supplier": "",
-   "place": "Pogorze",
-   "lat": 54.5644,
-   "lon": 18.4821,
+   "place": "Gdynia, Hutnicza st, 1",
+   "lat": 54.537707,
+   "lon": 18.495044,
    "tip": "right",
    "status": "open",
    "basis": "reported",
    "since": "2026-12-19T09:21:32.555Z",
-   "redirect": [],
+   "redirect": [
+    "PL846",
+    "PL8212"
+   ],
    "action": "Sales resumed (19.12).",
    "note": "Sales stopped from 18.12 12:00 (no fuel); alternatives then: PL6235, PL846, PL8212.",
    "history": [
@@ -921,20 +944,25 @@ const D = {
     }
    ],
    "action_pl": "Sprzedaż wznowiona (19.12).",
-   "note_pl": "Od 18.12 od 12:00 wstrzymana sprzedaż (brak paliwa); alternatywy: PL6235, PL846, PL8212."
+   "note_pl": "Od 18.12 od 12:00 wstrzymana sprzedaż (brak paliwa); alternatywy: PL6235, PL846, PL8212.",
+   "place_pl": "Gdynia, ul. Hutnicza 1"
   },
   {
    "code": "PL926",
    "region": "radom",
    "supplier": "",
    "place": "Radom, Kierzkowska st, 1",
-   "lat": 51.4025,
-   "lon": 21.1471,
+   "lat": 51.39122,
+   "lon": 21.099198,
    "tip": "right",
    "status": "open",
    "basis": "reported",
    "since": "2026-12-18T10:37:49.291Z",
-   "redirect": [],
+   "redirect": [
+    "PL6800",
+    "PL4704",
+    "PL6671"
+   ],
    "action": "Terminals work again (18.12).",
    "note": "18.12: short failure of the outdoor terminals; alternatives then: PL6800, PL4704, PL6671.",
    "history": [
@@ -957,6 +985,268 @@ const D = {
    ],
    "action_pl": "Terminale już działają (18.12).",
    "note_pl": "18.12: chwilowa awaria zewnętrznych terminali; alternatywy: PL6800, PL4704, PL6671."
+  },
+  {
+   "code": "PL4605",
+   "region": "starogard",
+   "supplier": "",
+   "place": "Janowo, Pelplinska st, 19",
+   "place_pl": "Janowo, ul. Pelplińska 19",
+   "lat": 53.939622,
+   "lon": 18.565909,
+   "tip": "right",
+   "status": "open",
+   "basis": "reported",
+   "since": "2026-12-19T09:21:32.555Z",
+   "redirect": [
+    "PL4656"
+   ],
+   "action": "Sales resumed (19.12).",
+   "action_pl": "Sprzedaż wznowiona (19.12).",
+   "note": "Sales stopped from 18.12 12:00 (no fuel); alternative then: PL4656.",
+   "note_pl": "Od 18.12 od 12:00 wstrzymana sprzedaż (brak paliwa); alternatywa: PL4656.",
+   "history": [
+    {
+     "ts": "2026-12-18T09:29:16.206Z",
+     "by": "Development team",
+     "msg": "-",
+     "chat": "handlowy",
+     "text": "Sales stop from 18.12 12:00 (no fuel). Alternative: PL4656.",
+     "text_pl": "Od 18.12 od 12:00 wstrzymana sprzedaż (brak paliwa). Stacja alternatywna: PL4656."
+    },
+    {
+     "ts": "2026-12-19T09:21:32.555Z",
+     "by": "Development team",
+     "msg": "-",
+     "chat": "handlowy",
+     "text": "Sales resumed.",
+     "text_pl": "Sprzedaż wznowiona."
+    }
+   ]
+  },
+  {
+   "code": "PL4656",
+   "region": "starogard",
+   "supplier": "",
+   "place": "Starogard Gdanski, Krasickiego st, 1",
+   "place_pl": "Starogard Gdański, ul. Krasickiego 1",
+   "lat": 53.97927,
+   "lon": 18.537547,
+   "tip": "left",
+   "status": "open",
+   "basis": "alternative",
+   "since": "2026-12-18T09:29:16.206Z",
+   "redirect": [],
+   "action": "Named as alternative to PL4605.",
+   "note": "",
+   "action_pl": "Wskazana jako alternatywa dla PL4605.",
+   "note_pl": "",
+   "history": [
+    {
+     "ts": "2026-12-18T09:29:16.206Z",
+     "by": "Development team",
+     "msg": "-",
+     "chat": "handlowy",
+     "text": "Named as alternative to PL4605.",
+     "text_pl": "Wskazana jako alternatywa dla PL4605."
+    }
+   ]
+  },
+  {
+   "code": "PL846",
+   "region": "pogorze",
+   "supplier": "",
+   "place": "Gdynia, Solidarnosci al, 2",
+   "place_pl": "Gdynia, al. Solidarności 2",
+   "lat": 54.531634,
+   "lon": 18.516228,
+   "tip": "bottom",
+   "status": "open",
+   "basis": "alternative",
+   "since": "2026-12-18T09:29:16.206Z",
+   "redirect": [],
+   "action": "Named as alternative to PL4604.",
+   "note": "",
+   "action_pl": "Wskazana jako alternatywa dla PL4604.",
+   "note_pl": "",
+   "history": [
+    {
+     "ts": "2026-12-18T09:29:16.206Z",
+     "by": "Development team",
+     "msg": "-",
+     "chat": "handlowy",
+     "text": "Named as alternative to PL4604.",
+     "text_pl": "Wskazana jako alternatywa dla PL4604."
+    }
+   ]
+  },
+  {
+   "code": "PL8212",
+   "region": "pogorze",
+   "supplier": "",
+   "place": "Gdynia, Szlifierzy st, 1",
+   "place_pl": "Gdynia, ul. Szlifierzy 1",
+   "lat": 54.549657,
+   "lon": 18.512777,
+   "tip": "right",
+   "status": "open",
+   "basis": "alternative",
+   "since": "2026-12-18T09:29:16.206Z",
+   "redirect": [],
+   "action": "Named as alternative to PL4604.",
+   "note": "",
+   "action_pl": "Wskazana jako alternatywa dla PL4604.",
+   "note_pl": "",
+   "history": [
+    {
+     "ts": "2026-12-18T09:29:16.206Z",
+     "by": "Development team",
+     "msg": "-",
+     "chat": "handlowy",
+     "text": "Named as alternative to PL4604.",
+     "text_pl": "Wskazana jako alternatywa dla PL4604."
+    }
+   ]
+  },
+  {
+   "code": "PL6800",
+   "region": "radom",
+   "supplier": "",
+   "place": "Radom, Krakowska st, 22",
+   "place_pl": "Radom, ul. Krakowska 22",
+   "lat": 51.400024,
+   "lon": 21.140398,
+   "tip": "left",
+   "status": "open",
+   "basis": "alternative",
+   "since": "2026-12-18T09:34:08.924Z",
+   "redirect": [],
+   "action": "Named as alternative to PL926.",
+   "note": "",
+   "action_pl": "Wskazana jako alternatywa dla PL926.",
+   "note_pl": "",
+   "history": [
+    {
+     "ts": "2026-12-18T09:34:08.924Z",
+     "by": "Development team",
+     "msg": "-",
+     "chat": "handlowy",
+     "text": "Named as alternative to PL926.",
+     "text_pl": "Wskazana jako alternatywa dla PL926."
+    }
+   ]
+  },
+  {
+   "code": "PL4704",
+   "region": "radom",
+   "supplier": "",
+   "place": "Radom, Grzecznarowskiego al, 28",
+   "place_pl": "Radom, al. Grzecznarowskiego 28",
+   "lat": 51.381757,
+   "lon": 21.167707,
+   "tip": "bottom",
+   "status": "open",
+   "basis": "alternative",
+   "since": "2026-12-18T09:34:08.924Z",
+   "redirect": [],
+   "action": "Named as alternative to PL926.",
+   "note": "",
+   "action_pl": "Wskazana jako alternatywa dla PL926.",
+   "note_pl": "",
+   "history": [
+    {
+     "ts": "2026-12-18T09:34:08.924Z",
+     "by": "Development team",
+     "msg": "-",
+     "chat": "handlowy",
+     "text": "Named as alternative to PL926.",
+     "text_pl": "Wskazana jako alternatywa dla PL926."
+    }
+   ]
+  },
+  {
+   "code": "PL6671",
+   "region": "radom",
+   "supplier": "",
+   "place": "Radom, Wojska Polskiego al, 11",
+   "place_pl": "Radom, al. Wojska Polskiego 11",
+   "lat": 51.383606,
+   "lon": 21.182888,
+   "tip": "right",
+   "status": "open",
+   "basis": "alternative",
+   "since": "2026-12-18T09:34:08.924Z",
+   "redirect": [],
+   "action": "Named as alternative to PL926.",
+   "note": "",
+   "action_pl": "Wskazana jako alternatywa dla PL926.",
+   "note_pl": "",
+   "history": [
+    {
+     "ts": "2026-12-18T09:34:08.924Z",
+     "by": "Development team",
+     "msg": "-",
+     "chat": "handlowy",
+     "text": "Named as alternative to PL926.",
+     "text_pl": "Wskazana jako alternatywa dla PL926."
+    }
+   ]
+  },
+  {
+   "code": "PL4438",
+   "region": "lukow",
+   "supplier": "",
+   "place": "Trojanow, 45c",
+   "place_pl": "Trojanów 45c",
+   "lat": 51.701822,
+   "lon": 21.825055,
+   "tip": "left",
+   "status": "open",
+   "basis": "similar_price",
+   "since": "2026-12-21T09:10:00Z",
+   "redirect": [],
+   "action": "Similar price to PL874 in the price list of 21.12. Not named by the development team.",
+   "action_pl": "Podobna cena jak PL874 w cenniku z 21.12. Nie wskazana przez Dział rozwoju.",
+   "note": "",
+   "note_pl": "",
+   "history": [
+    {
+     "ts": "2026-12-21T09:10:00Z",
+     "text": "Similar price to PL874 (price list 21.12).",
+     "text_pl": "Podobna cena jak PL874 (cennik z 21.12).",
+     "by": "Owner decision",
+     "msg": "-",
+     "chat": "our"
+    }
+   ]
+  },
+  {
+   "code": "PL41",
+   "region": "lukow",
+   "supplier": "",
+   "place": "Woskrzenice Duze, 21a",
+   "place_pl": "Woskrzenice Duże 21a",
+   "lat": 52.033809,
+   "lon": 23.269864,
+   "tip": "right",
+   "status": "open",
+   "basis": "similar_price",
+   "since": "2026-12-21T09:10:00Z",
+   "redirect": [],
+   "action": "Similar price to PL874 in the price list of 21.12. Not named by the development team.",
+   "action_pl": "Podobna cena jak PL874 w cenniku z 21.12. Nie wskazana przez Dział rozwoju.",
+   "note": "",
+   "note_pl": "",
+   "history": [
+    {
+     "ts": "2026-12-21T09:10:00Z",
+     "text": "Similar price to PL874 (price list 21.12).",
+     "text_pl": "Podobna cena jak PL874 (cennik z 21.12).",
+     "by": "Owner decision",
+     "msg": "-",
+     "chat": "our"
+    }
+   ]
   }
  ],
  "complaints": [
@@ -1123,6 +1413,13 @@ const built = new Date(D.meta.checked_at).getTime();
 const isNew = s => (built - new Date(s.since).getTime()) < 24*3600e3;
 const active = new Set(["closed","open","limit","removed"]);
 let selected = null;
+const MODE = (D.meta.alt_mode || "active");
+const PROBLEM = new Set(["closed","limit"]);
+const SRC = {}; D.stations.forEach(s=>s.redirect.concat(s.similar||[]).forEach(c=>{(SRC[c]=SRC[c]||[]).push(s.code)}));
+const REC = "Development team recommendation", SIM = "Similar price";
+const altLive = s => (SRC[s.code]||[]).some(c=>PROBLEM.has(byCode[c].status));
+const isAlt = s => s.basis==="alternative" || s.basis==="similar_price";
+const shown = s => active.has(s.status) && (!isAlt(s) || MODE==="all" || altLive(s));
 const CLUSTER_Z = 9;
 
 
@@ -1177,11 +1474,14 @@ function icon(s){
   return L.divIcon({className:"",html:'<div class="'+cls+'">'+ST[s.status].g+'</div>',iconSize:[28,28],iconAnchor:[14,14]});
 }
 function popup(s){
-  const red = s.redirect.length ? '<div class="small">Redirect to: ' + s.redirect.map(c=>'<a href="#" data-go="'+c+'">'+c+'</a>').join(", ") + '</div>' : "";
+  const live = PROBLEM.has(s.status);
+  const blk = (arr,h,cls) => arr.length && (live || MODE==="all") ? '<div class="alts '+cls+'"><div class="small"><b>'+h+'</b></div>' + arr.map(c=>{const o=byCode[c]; return '<div><a href="#" data-go="'+c+'">'+c+'</a> <span class="small">'+(o?esc(o.place):'')+'</span></div>'}).join("") + '</div>' : "";
+  const red = blk(s.redirect, REC+(s.redirect.length>1?"s":""), "") + blk(s.similar||[], SIM, "sim");
+  const fo = isAlt(s) && SRC[s.code] ? '<div class="small" style="margin-top:4px">'+(s.basis==="similar_price"?SIM+' to ':REC+' for ')+SRC[s.code].map(c=>'<a href="#" data-go="'+c+'">'+c+'</a> ('+ST[byCode[c].status].label.toLowerCase()+')').join(", ")+'</div>' : "";
   const hist = s.history.slice().reverse().map(h=>'<li><b>'+t(h.ts)+'</b> '+esc(h.text)+' <span class="small">· '+esc(h.by)+(h.msg&&link(h)?' · <a target="_blank" rel="noopener" href="'+link(h)+h.msg+TEAMS_Q+'">open</a>':"")+'</span></li>').join("");
   return '<div class="pop"><h3>'+s.code+'</h3><div class="small">'+[s.supplier,s.place].filter(Boolean).map(esc).join(' · ')+'</div>'
-   + '<div style="margin-top:6px"><span class="st '+s.status+'">'+(s.basis==="alternative"?"Alternative":ST[s.status].label)+'</span> <span class="small">since '+t(s.since)+'</span></div>'
-   + '<div class="act">'+esc(s.action)+'</div>'+red
+   + '<div style="margin-top:6px"><span class="st '+s.status+'">'+(s.basis==="similar_price"?SIM:isAlt(s)?(altLive(s)?"Alternative":"Alternative, problem over"):ST[s.status].label)+'</span> <span class="small">since '+t(s.since)+'</span></div>'
+   + '<div class="act">'+esc(s.action)+'</div>'+red+fo
    + (s.note?'<div class="small" style="margin-top:6px">'+esc(s.note)+'</div>':'')
    + '<details style="margin-top:6px"><summary class="small">Reports ('+s.history.length+')</summary><ul>'+hist+'</ul></details></div>';
 }
@@ -1201,26 +1501,30 @@ map.on("popupopen",e=>{
 
 function drawLines(){
   lines.clearLayers();
-  if(!document.getElementById("redir").checked || map.getZoom() < CLUSTER_Z) return;
+  if(!selected) return;
   D.stations.forEach(s=>{
-    if(!active.has(s.status)) return;
-    s.redirect.forEach(c=>{
-      const o = byCode[c]; if(!o || !active.has(o.status)) return;
-      const hot = selected===s.code || selected===c;
-      L.polyline([[s.lat,s.lon],[o.lat,o.lon]],{color:"#c62f2f",weight:hot?2.5:1.4,opacity:hot?.9:.45,dashArray:"5 6",interactive:false}).addTo(lines);
+    if(!shown(s) || !(PROBLEM.has(s.status) || MODE==="all")) return;
+    s.redirect.map(c=>[c,1]).concat((s.similar||[]).map(c=>[c,0])).forEach(([c,rec])=>{
+      const o = byCode[c]; if(!o || !shown(o)) return;
+      const hot = selected===s.code || selected===c; if(!hot) return;
+      if(map.latLngToLayerPoint([s.lat,s.lon]).distanceTo(map.latLngToLayerPoint([o.lat,o.lon])) > 320)
+      L.marker([(s.lat+o.lat)/2,(s.lon+o.lon)/2],{interactive:false,icon:L.divIcon({className:"",html:'<div class="ln '+(rec?'':'sim')+'">'+(rec?REC:SIM)+'</div>',iconSize:[0,0]})}).addTo(lines);
+      L.polyline([[s.lat,s.lon],[o.lat,o.lon]],{color:rec?"#c62f2f":"#6b7785",weight:hot?2.5:1.4,opacity:hot?.9:.45,dashArray:"5 6",interactive:false}).addTo(lines);
     });
   });
 }
 const clusterLayer = L.layerGroup().addTo(map);
-function regionStations(r){ return D.stations.filter(s=>s.region===r.id && active.has(s.status)); }
+function regionStations(r){ return D.stations.filter(s=>s.region===r.id && shown(s)); }
 function updateMarkers(){
+  const so = selected && byCode[selected];
+  const SELG = new Set(so ? [so.code].concat(so.redirect, so.similar||[], SRC[so.code]||[]) : []);
   clusterLayer.clearLayers();
   const hide = new Set();
   const z = map.getZoom(), root = z < CLUSTER_Z, RB = Object.fromEntries(D.regions.map(r=>[r.id,r]));
   D.regions.forEach(r=>{
     if(root && r.parent) return;
-    const ss = D.stations.filter(s=>active.has(s.status) && (s.region===r.id || (root && RB[s.region].parent===r.id)));
-    if(z < (root ? CLUSTER_Z : (r.czoom||CLUSTER_Z)) && ss.length>1){
+    const ss = D.stations.filter(s=>shown(s) && (s.region===r.id || (root && RB[s.region].parent===r.id)));
+    if(z < (root ? CLUSTER_Z : (r.czoom||CLUSTER_Z)) && ss.length>1 && !ss.some(x=>SELG.has(x.code))){
       ss.forEach(s=>hide.add(s.code));
       const c = {closed:0,open:0,limit:0,removed:0}; ss.forEach(s=>c[s.status]++);
       const chips = ["closed","open","limit","removed"].filter(k=>c[k]).map(k=>'<i class="'+k[0]+'"><u>'+ST[k].g+'</u>'+c[k]+'</i>').join("");
@@ -1232,7 +1536,7 @@ function updateMarkers(){
     }
   });
   D.stations.forEach(s=>{
-    const m = markers[s.code], on = active.has(s.status) && !hide.has(s.code);
+    const m = markers[s.code], on = shown(s) && !hide.has(s.code);
     if(on && !map.hasLayer(m)) m.addTo(map);
     if(!on && map.hasLayer(m)) map.removeLayer(m);
   });
@@ -1251,7 +1555,9 @@ function select(code,fly){
   selected = code; const s = byCode[code];
   if(!active.has(s.status)){active.add(s.status)}
   refresh();
-  if(fly){ map.flyTo([s.lat,s.lon],Math.max(map.getZoom(),10),{duration:.7}); map.once("moveend",()=>markers[code].openPopup()); }
+  const grp = [s].concat(s.redirect.concat(s.similar||[]).map(c=>byCode[c]), (SRC[s.code]||[]).map(c=>byCode[c])).filter(o=>o && shown(o));
+  if(fly && grp.length>1){ map.flyToBounds(L.latLngBounds(grp.map(o=>[o.lat,o.lon])),{padding:[70,70],maxZoom:13,duration:.7}); map.once("moveend",()=>markers[code].openPopup()); }
+  else if(fly){ map.flyTo([s.lat,s.lon],Math.max(map.getZoom(),10),{duration:.7}); map.once("moveend",()=>markers[code].openPopup()); }
   else markers[code].openPopup();
   /* 21.12.2026: na telefonie lista jest pod mapa - nie przewijac strony w dol, tylko otworzyc karte stacji */
   const mobile = window.matchMedia("(max-width:900px)").matches;
@@ -1289,7 +1595,7 @@ function renderCmp(){
 }
 
 /* ---- pills ---- */
-const counts = {closed:0,open:0,limit:0,removed:0}; D.stations.forEach(s=>counts[s.status]++);
+const counts = {closed:0,open:0,limit:0,removed:0}; D.stations.forEach(s=>{ if(!isAlt(s)) counts[s.status]++; });
 const pills = document.getElementById("pills");
 ["closed","open","limit","removed"].forEach(k=>{
   const b = document.createElement("button"); b.className="pill"; b.dataset.st=k; b.setAttribute("aria-pressed","true");
@@ -1303,18 +1609,18 @@ if(CMP.length){ cb=document.createElement("button"); cb.className="pill"; cb.set
   cb.innerHTML='<span class="dot cmp">‼</span><span><b>'+CMP.length+'</b> repeated complaints</span>';
   cb.onclick=()=>{cmpOn=!cmpOn; cb.setAttribute("aria-pressed",cmpOn); cmpOn?cmpLayer.addTo(map):map.removeLayer(cmpLayer); renderCmp(); updateMarkers();}; pills.appendChild(cb); }
 all.onclick=()=>{["closed","open","limit","removed"].forEach(k=>active.add(k)); if(cb&&!cmpOn) cb.click(); refresh();}; pills.appendChild(all);
-document.getElementById("redir").onchange = drawLines;
+
 
 /* ---- list + feed ---- */
 function renderList(){
   const host = document.getElementById("list"); host.innerHTML="";
   D.regions.forEach(r=>{
-    const ss = D.stations.filter(s=>s.region===r.id && active.has(s.status)); if(!ss.length) return;
+    const ss = D.stations.filter(s=>s.region===r.id && shown(s)); if(!ss.length) return;
     const el = document.createElement("div"); el.className="region";
     el.innerHTML='<div class="rhead"><span>'+esc(r.name)+'</span><button data-r="'+r.id+'">Zoom ›</button></div>';
     ss.sort((a,b)=>(a.status==="closed"?0:1)-(b.status==="closed"?0:1)).forEach(s=>{
       const row = document.createElement("div"); row.className="row"+(selected===s.code?" sel":""); row.dataset.code=s.code;
-      row.innerHTML='<span class="dot '+s.status+'">'+ST[s.status].g+'</span><div><div><span class="code">'+s.code+'</span> <span class="meta">'+esc(s.place)+'</span>'+(isNew(s)?'<span class="tag new">new</span>':'')+(s.basis==="alternative"?'<span class="tag">alternative</span>':'')+'</div><div class="meta">'+(s.basis==="alternative"?"Alternative":ST[s.status].label)+' since '+t(s.since)+'</div><div class="act">'+esc(s.action)+'</div></div>';
+      row.innerHTML='<span class="dot '+s.status+'">'+ST[s.status].g+'</span><div><div><span class="code">'+s.code+'</span> <span class="meta">'+esc(s.place)+'</span>'+(isNew(s)?'<span class="tag new">new</span>':'')+(s.basis==="alternative"?'<span class="tag">alternative</span>':s.basis==="similar_price"?'<span class="tag">similar price</span>':'')+'</div><div class="meta">'+(s.basis==="alternative"?"Alternative":s.basis==="similar_price"?SIM:ST[s.status].label)+' since '+t(s.since)+'</div><div class="act">'+esc(s.action)+'</div></div>';
       row.onclick=()=>select(s.code,true); el.appendChild(row);
     });
     el.querySelector("button").onclick=()=>{const rr=D.regions.find(x=>x.id===r.id); map.flyTo(rr.center,rr.zoom,{duration:.7});};
