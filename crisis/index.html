@@ -129,7 +129,7 @@ footer b{color:var(--ink)}
   </aside>
 </div>
 <footer>
-  <b>How to read this map.</b> Dashed ring = open because the station is named as an alternative, not because of a separate open report. Pulsing = status changed in the last 24 hours. Zoom in or click a region to see single stations; positions are approximate (nearest town). The map shows only the stations that the development team named in Our Prices or Handlowy PL since 15.12.2026. A complaint is shown only when two or more colleagues in Handlowy PL report the same problem. A station that is not on the map has no report: that does not mean it is open. The map is not a forecast: the team gives none, and the situation changes fast. The station locator also hides closed PL stations. Before a promise to a customer, check the newest messages in Our Prices and Handlowy PL.
+  <b>How to read this map.</b> Dashed ring = open because the station is named as an alternative, not because of a separate open report. Pulsing = status changed in the last 24 hours. Zoom in or click a region to see single stations; positions are approximate (nearest town). The map shows only the stations that the development team named in Our Prices or Handlowy PL since 15.12.2026. A complaint is shown only when two or more colleagues in Handlowy PL report the same problem at one station (closed, not available, fuel limit, card not accepted). A station that is not on the map has no report: that does not mean it is open. The map is not a forecast: the team gives none, and the situation changes fast. The station locator also hides closed PL stations. Before a promise to a customer, check the newest messages in Our Prices and Handlowy PL.
   <br><b>Update rule.</b> The map is checked every 30 minutes and rebuilt after every new station report from the development team or a new repeated complaint. Border outline is simplified.
 </footer>
 </div>
@@ -140,9 +140,9 @@ const D = {
   "title": "PL stations crisis map",
   "source_chat": "internal reports",
   "period": "15.12.2026 - 21.12.2026",
-  "checked_at": "2026-12-21T15:28:00Z",
+  "checked_at": "2026-12-21T15:44:00Z",
   "last_report_at": "2026-12-21T11:48:23Z",
-  "complaint_rule": "A complaint is shown when 2 or more different colleagues report the same problem in Handlowy PL."
+  "complaint_rule": "Only station-specific complaints (station code): availability, closure/opening, fuel limits, card not accepted. Shown when 2 or more colleagues in Handlowy PL report the same station problem."
  },
  "regions": [
   {
@@ -913,30 +913,16 @@ const D = {
   {
    "id": "c_pl6700",
    "code": "PL6700",
-   "title": "Closure: lost drivers, special prices",
+   "title": "Closed: drivers turned back",
    "lat": 51.18185,
    "lon": 15.23813,
-   "summary": "Drivers turned back from PL6700 and went to a competitor; colleagues ask how long the closure lasts and if special prices move to the alternatives.",
-   "answer": "16.12: special prices were copied to the alternative stations; no date for the repair.",
+   "summary": "Drivers turned back from closed PL6700 and went to a competitor; colleagues ask how long the closure lasts.",
+   "answer": "16.12: no date for the repair yet.",
    "items": [
-    {
-     "ts": "2026-12-16T09:39:46.84Z",
-     "by": "Sales team",
-     "text": "Will special prices be copied (to the alternative stations)?",
-     "msg": "-",
-     "chat": "handlowy"
-    },
     {
      "ts": "2026-12-16T09:41:27.155Z",
      "by": "Sales team",
      "text": "How long can the breakdown last?",
-     "msg": "-",
-     "chat": "handlowy"
-    },
-    {
-     "ts": "2026-12-16T09:54:34.18Z",
-     "by": "Sales team",
-     "text": "Same question: will prices be copied to the alternative stations?",
      "msg": "-",
      "chat": "handlowy"
     },
@@ -948,177 +934,20 @@ const D = {
      "chat": "handlowy"
     }
    ],
-   "people": 3,
+   "people": 2,
    "repeated": true,
-   "first_ts": "2026-12-16T09:39:46.84Z",
+   "first_ts": "2026-12-16T09:41:27.155Z",
    "last_ts": "2026-12-16T11:34:24.567Z"
   },
   {
-   "id": "c_info",
-   "code": null,
-   "title": "Customer information is out of date",
+   "id": "c_pl4661",
+   "code": "PL4661",
+   "title": "Card not accepted",
    "lat": null,
    "lon": null,
-   "summary": "SMS, website, hotline and the station locator do not match the real status: customers hear 'closed' for working stations and 'limits' after they are lifted.",
-   "answer": "19.12: customers get a recall when deliveries are fully back. 21.12: website note is removed now.",
+   "summary": "A sign on the pumps at PL4661 says our card is out of order.",
+   "answer": "",
    "items": [
-    {
-     "ts": "2026-12-19T08:06:32.941Z",
-     "by": "Sales team",
-     "text": "Do the Suwalki stations work? They are not on the map.",
-     "msg": "-",
-     "chat": "handlowy"
-    },
-    {
-     "ts": "2026-12-19T17:20:24.046Z",
-     "by": "Sales team",
-     "text": "Customer: an SMS said the stations are closed, nobody sent a recall.",
-     "msg": "-",
-     "chat": "handlowy"
-    },
-    {
-     "ts": "2026-12-19T17:25:08.929Z",
-     "by": "Sales team",
-     "text": "Customers were told the stations are closed, but they already work.",
-     "msg": "-",
-     "chat": "handlowy"
-    },
-    {
-     "ts": "2026-12-21T10:51:05.172Z",
-     "by": "Sales team",
-     "text": "From now? The website and the hotline say limits still apply except PL6699.",
-     "msg": "-",
-     "chat": "handlowy"
-    }
-   ],
-   "people": 2,
-   "repeated": true,
-   "first_ts": "2026-12-19T08:06:32.941Z",
-   "last_ts": "2026-12-21T10:51:05.172Z"
-  },
-  {
-   "id": "c_limit",
-   "code": null,
-   "title": "200 l limit: rules unclear",
-   "lat": null,
-   "lon": null,
-   "summary": "Many colleagues asked where the 200 l limit applies, how it works and when it ends.",
-   "answer": "18.12: limit per card and station. 21.12: the 200 l limits are lifted.",
-   "items": [
-    {
-     "ts": "2026-12-18T09:16:50.485Z",
-     "by": "Sales team",
-     "text": "From when, and will we get a message when the limit ends?",
-     "msg": "-",
-     "chat": "handlowy"
-    },
-    {
-     "ts": "2026-12-18T09:19:50.757Z",
-     "by": "Sales team",
-     "text": "How is the 200 l limit enforced? Can a driver queue 4 times?",
-     "msg": "-",
-     "chat": "handlowy"
-    },
-    {
-     "ts": "2026-12-18T10:10:04.686Z",
-     "by": "Sales team",
-     "text": "Please send the list of stations with the 200 l limit from today.",
-     "msg": "-",
-     "chat": "handlowy"
-    },
-    {
-     "ts": "2026-12-18T12:57:30.724Z",
-     "by": "Sales team",
-     "text": "Is the limit already lifted?",
-     "msg": "-",
-     "chat": "handlowy"
-    },
-    {
-     "ts": "2026-12-19T07:22:34.324Z",
-     "by": "Sales team",
-     "text": "Is the 200 l limit still valid?",
-     "msg": "-",
-     "chat": "handlowy"
-    },
-    {
-     "ts": "2026-12-21T10:28:35.17Z",
-     "by": "Sales team",
-     "text": "Are there still 200 l limits at our stations?",
-     "msg": "-",
-     "chat": "handlowy"
-    }
-   ],
-   "people": 6,
-   "repeated": true,
-   "first_ts": "2026-12-18T09:16:50.485Z",
-   "last_ts": "2026-12-21T10:28:35.17Z"
-  },
-  {
-   "id": "c_panel",
-   "code": null,
-   "title": "Client panel login fails",
-   "lat": null,
-   "lon": null,
-   "summary": "Customers cannot log in to the client panel; registration did not work.",
-   "answer": "18.12: IT works on it.",
-   "items": [
-    {
-     "ts": "2026-12-17T16:51:42.886Z",
-     "by": "Sales team",
-     "text": "2 customers report that they cannot log in to the client panel.",
-     "msg": "-",
-     "chat": "handlowy"
-    },
-    {
-     "ts": "2026-12-17T17:23:27.008Z",
-     "by": "Sales team",
-     "text": "Same with my customers.",
-     "msg": "-",
-     "chat": "handlowy"
-    },
-    {
-     "ts": "2026-12-18T08:52:49.475Z",
-     "by": "Sales team",
-     "text": "Registration and the client panel do not work.",
-     "msg": "-",
-     "chat": "handlowy"
-    }
-   ],
-   "people": 3,
-   "repeated": true,
-   "first_ts": "2026-12-17T16:51:42.886Z",
-   "last_ts": "2026-12-18T08:52:49.475Z"
-  },
-  {
-   "id": "c_pay",
-   "code": null,
-   "title": "Payments and terminals unstable",
-   "lat": null,
-   "lon": null,
-   "summary": "Payments fail or stations do not accept the card: BLIK outage, a prepayment rejected, a station with an 'out of order' sign for our card.",
-   "answer": "15.12: BLIK outage confirmed. 18.12: prepayment case taken over in a private chat.",
-   "items": [
-    {
-     "ts": "2026-12-15T08:18:20.781Z",
-     "by": "Sales team",
-     "text": "Why does BLIK not work? Any information?",
-     "msg": "-",
-     "chat": "handlowy"
-    },
-    {
-     "ts": "2026-12-15T08:43:38.486Z",
-     "by": "Sales team",
-     "text": "There is a BLIK outage.",
-     "msg": "-",
-     "chat": "handlowy"
-    },
-    {
-     "ts": "2026-12-18T14:36:33.401Z",
-     "by": "Sales team",
-     "text": "The system rejects a prepayment after a bank transfer confirmation. Can we check it?",
-     "msg": "-",
-     "chat": "handlowy"
-    },
     {
      "ts": "2026-12-18T15:40:21.91Z",
      "by": "Sales team",
@@ -1127,9 +956,9 @@ const D = {
      "chat": "handlowy"
     }
    ],
-   "people": 4,
-   "repeated": true,
-   "first_ts": "2026-12-15T08:18:20.781Z",
+   "people": 1,
+   "repeated": false,
+   "first_ts": "2026-12-18T15:40:21.91Z",
    "last_ts": "2026-12-18T15:40:21.91Z"
   }
  ]
