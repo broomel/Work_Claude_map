@@ -140,7 +140,7 @@ const D = {
   "title": "PL stations crisis map",
   "source_chat": "internal reports",
   "period": "15.12.2026 - 21.12.2026",
-  "checked_at": "2026-12-21T15:03:00Z",
+  "checked_at": "2026-12-21T15:28:00Z",
   "last_report_at": "2026-12-21T11:48:23Z",
   "complaint_rule": "A complaint is shown when 2 or more different colleagues report the same problem in Handlowy PL."
  },
@@ -234,6 +234,26 @@ const D = {
    "center": [
     51.93,
     22.38
+   ],
+   "zoom": 10
+  },
+  {
+   "id": "pogorze",
+   "short": "Pogorze",
+   "name": "Pogorze (Gdynia area)",
+   "center": [
+    54.564,
+    18.482
+   ],
+   "zoom": 10
+  },
+  {
+   "id": "radom",
+   "short": "Radom",
+   "name": "Radom",
+   "center": [
+    51.403,
+    21.147
    ],
    "zoom": 10
   }
@@ -775,6 +795,68 @@ const D = {
      "chat": "handlowy"
     }
    ]
+  },
+  {
+   "code": "PL4604",
+   "region": "pogorze",
+   "supplier": "",
+   "place": "Pogorze",
+   "lat": 54.5644,
+   "lon": 18.4821,
+   "tip": "right",
+   "status": "open",
+   "basis": "reported",
+   "since": "2026-12-19T09:21:32.555Z",
+   "redirect": [],
+   "action": "Open. Sales resumed on 19.12. No later closure reported.",
+   "note": "Closed 18.12 from 12:00 (no fuel); alternatives then were PL6235, PL846, PL8212. Reported in Handlowy PL.",
+   "history": [
+    {
+     "ts": "2026-12-18T09:29:16.206Z",
+     "text": "Sales stop from 18.12 12:00 (no fuel). Alternatives: PL6235, PL846, PL8212.",
+     "by": "Development team",
+     "msg": "-",
+     "chat": "handlowy"
+    },
+    {
+     "ts": "2026-12-19T09:21:32.555Z",
+     "text": "Sales resumed.",
+     "by": "Development team",
+     "msg": "-",
+     "chat": "handlowy"
+    }
+   ]
+  },
+  {
+   "code": "PL926",
+   "region": "radom",
+   "supplier": "",
+   "place": "Radom, Kierzkowska st, 1",
+   "lat": 51.4025,
+   "lon": 21.1471,
+   "tip": "right",
+   "status": "open",
+   "basis": "reported",
+   "since": "2026-12-18T10:37:49.291Z",
+   "redirect": [],
+   "action": "Open. Outdoor terminals work again since 18.12. No later failure reported.",
+   "note": "18.12 short failure of the outdoor terminals; alternatives then were PL6800, PL4704, PL6671 in Radom. Reported in Handlowy PL.",
+   "history": [
+    {
+     "ts": "2026-12-18T09:34:08.924Z",
+     "text": "Outdoor terminals out of order (short failure). Redirect to PL6800, PL4704, PL6671 in Radom.",
+     "by": "Development team",
+     "msg": "-",
+     "chat": "handlowy"
+    },
+    {
+     "ts": "2026-12-18T10:37:49.291Z",
+     "text": "Terminals work again.",
+     "by": "Development team",
+     "msg": "-",
+     "chat": "handlowy"
+    }
+   ]
   }
  ],
  "complaints": [
@@ -1006,6 +1088,49 @@ const D = {
    "repeated": true,
    "first_ts": "2026-12-17T16:51:42.886Z",
    "last_ts": "2026-12-18T08:52:49.475Z"
+  },
+  {
+   "id": "c_pay",
+   "code": null,
+   "title": "Payments and terminals unstable",
+   "lat": null,
+   "lon": null,
+   "summary": "Payments fail or stations do not accept the card: BLIK outage, a prepayment rejected, a station with an 'out of order' sign for our card.",
+   "answer": "15.12: BLIK outage confirmed. 18.12: prepayment case taken over in a private chat.",
+   "items": [
+    {
+     "ts": "2026-12-15T08:18:20.781Z",
+     "by": "Sales team",
+     "text": "Why does BLIK not work? Any information?",
+     "msg": "-",
+     "chat": "handlowy"
+    },
+    {
+     "ts": "2026-12-15T08:43:38.486Z",
+     "by": "Sales team",
+     "text": "There is a BLIK outage.",
+     "msg": "-",
+     "chat": "handlowy"
+    },
+    {
+     "ts": "2026-12-18T14:36:33.401Z",
+     "by": "Sales team",
+     "text": "The system rejects a prepayment after a bank transfer confirmation. Can we check it?",
+     "msg": "-",
+     "chat": "handlowy"
+    },
+    {
+     "ts": "2026-12-18T15:40:21.91Z",
+     "by": "Sales team",
+     "text": "PL4661: a sign on the pumps says our card is out of order. Do we know anything?",
+     "msg": "-",
+     "chat": "handlowy"
+    }
+   ],
+   "people": 4,
+   "repeated": true,
+   "first_ts": "2026-12-15T08:18:20.781Z",
+   "last_ts": "2026-12-18T15:40:21.91Z"
   }
  ]
 };
