@@ -103,8 +103,22 @@ footer b{color:var(--ink)}
 }
 @media (max-width:900px){
   .main{grid-template-columns:1fr}
-  #mapwrap{min-height:480px;border-right:0;border-bottom:1px solid var(--line)}
+  #mapwrap{min-height:480px;height:64vh;border-right:0;border-bottom:1px solid var(--line)}
   .side{max-height:none}
+  header{padding:10px 14px 8px}
+  h1{font-size:19px;margin:0}
+  header .sub{font-size:12.5px}
+  .legend{display:none}
+  .ovl{position:absolute;left:8px;right:8px;top:8px;z-index:600}
+  .ovl .pill{height:28px;box-sizing:border-box;gap:6px;padding:0 10px 0 4px;border:0;border-radius:14px;font:600 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    white-space:nowrap;background:linear-gradient(180deg,#46525d,#343e47);color:#eef3f6;box-shadow:0 1px 3px #0006}
+  .ovl .pill b{font-size:13px}
+  .ovl .pill .dot{width:20px;height:20px;font-size:11px}
+  .ovl .pill[aria-pressed="false"]{opacity:.5}
+  .ovl .pill.all,.ovl .pill.zero{display:none}
+  .mhint{position:absolute;left:8px;bottom:8px;z-index:600;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:10px;padding:3px 9px;font-size:11.5px;color:var(--mute)}
+  footer .conf{display:inline-block;margin:0 0 6px}
+  footer .intro{margin:0 0 8px}
 }
 .pop .alts{margin-top:6px;padding:6px 8px;background:#eef6f1;border-radius:6px}
 .pop .alts div{margin-top:2px}
@@ -118,7 +132,7 @@ footer b{color:var(--ink)}
 <header>
   <h1>Mapa kryzysowa PL</h1>
   <div class="conf">POUFNE · tylko do użytku wewnętrznego · nie udostępniać poza firmą</div>
-  <div class="sub"><b>Mapa zmian:</b> pokazuje tylko stacje zgłoszone przez dział rozwoju w Teams oraz skargi powtarzane przez kolegów w Handlowy PL.</div>
+  <div class="sub intro"><b>Mapa zmian:</b> pokazuje tylko stacje zgłoszone przez dział rozwoju w Teams oraz skargi powtarzane przez kolegów w Handlowy PL.</div>
   <div class="sub" style="margin-top:4px"><b style="color:var(--ink)">Zaktualizowano <span id="checked"></span></b><span class="age" id="age"></span></div>
   <div class="pills" id="pills"></div>
 </header>
@@ -153,7 +167,7 @@ const D = {
   "title": "PL stations crisis map",
   "source_chat": "internal reports",
   "period": "15.12.2026 - 21.12.2026",
-  "checked_at": "2026-12-21T18:56:00Z",
+  "checked_at": "2026-12-21T19:08:00Z",
   "last_report_at": "2026-12-21T11:48:23Z",
   "complaint_rule": "Only station-specific complaints (station code): availability, closure/opening, fuel limits, card not accepted. Shown when 2 or more colleagues in Handlowy PL report the same station problem."
  },
@@ -1445,7 +1459,8 @@ const NB = [["Niemcy",52.0,13.1],["Czechy",50.0,15.2],["Słowacja",49.05,20.2],[
 const map = L.map("map",{zoomControl:true,minZoom:5,maxZoom:14,zoomSnap:.25,attributionControl:false,worldCopyJump:false});
 const PLB = L.latLngBounds([[49.0,14.1],[54.85,24.15]]);
 let userMoved = false, fitting = false;
-function fitPL(){ fitting = true; map.fitBounds(PLB,{padding:[28,28],animate:false}); fitting = false; }
+const MOB = window.matchMedia("(max-width:900px)").matches;
+function fitPL(){ fitting = true; map.fitBounds(PLB,MOB?{paddingTopLeft:[10,78],paddingBottomRight:[10,34],animate:false}:{padding:[28,28],animate:false}); fitting = false; }
 function layout(){
   document.documentElement.style.setProperty("--hh", document.querySelector("header").offsetHeight + "px");
   map.invalidateSize(false);
@@ -1487,7 +1502,7 @@ function popup(s){
 D.stations.forEach(s=>{
   const m = L.marker([s.lat,s.lon],{icon:icon(s),riseOnHover:true,zIndexOffset:s.status==="closed"?500:0}).addTo(map);
   m.bindTooltip(s.code,{permanent:true,interactive:true,direction:s.tip||"right",className:"code-tip",offset:[s.tip==="left"?-12:s.tip==="right"?12:0,s.tip==="top"?-12:s.tip==="bottom"?12:0]});
-  m.bindPopup(()=>popup(s),{autoPanPadding:[40,40]});
+  m.bindPopup(()=>popup(s),MOB?{autoPanPaddingTopLeft:[10,96],autoPanPaddingBottomRight:[10,40]}:{autoPanPadding:[40,40]});
   m.on("click",()=>select(s.code,false));
   m.getTooltip().on("click",()=>select(s.code,false));
   markers[s.code] = m;
@@ -1608,6 +1623,22 @@ if(CMP.length){ cb=document.createElement("button"); cb.className="pill"; cb.set
   cb.innerHTML='<span class="dot cmp">‼</span><span><b>'+CMP.length+'</b> powtarzane skargi</span>';
   cb.onclick=()=>{cmpOn=!cmpOn; cb.setAttribute("aria-pressed",cmpOn); cmpOn?cmpLayer.addTo(map):map.removeLayer(cmpLayer); renderCmp(); updateMarkers();}; pills.appendChild(cb); }
 all.onclick=()=>{["closed","open","limit","removed"].forEach(k=>active.add(k)); if(cb&&!cmpOn) cb.click(); refresh();}; pills.appendChild(all);
+pills.querySelectorAll(".pill[data-st]").forEach(b=>{ if(!counts[b.dataset.st]) b.classList.add("zero"); });
+/* 21.12.2026 (wlasciciel, telefon): krotki naglowek; przelaczniki na mapie; strona przewija sie jednym palcem, mapa - dwoma */
+if(MOB){
+  const ovl=document.createElement("div"); ovl.className="ovl"; ovl.appendChild(pills); pills.className="";
+  pills.style.cssText="display:flex;flex-wrap:wrap;gap:6px";
+  const SHORT = {closed:"zamknięte",open:"otwarte",limit:"limit paliwa",removed:"bez rabatów",cmp:"skargi"};
+  pills.querySelectorAll(".pill").forEach(b=>{ const k=b.dataset.st||(b.querySelector(".dot.cmp")?"cmp":""); const sp=b.querySelector("span:last-child"); if(k&&sp&&sp.querySelector("b")) sp.innerHTML='<b>'+sp.querySelector("b").textContent+'</b> '+SHORT[k]; });
+  map.zoomControl.setPosition("bottomright");
+  document.getElementById("mapwrap").appendChild(ovl);
+  L.DomEvent.disableClickPropagation(ovl); L.DomEvent.disableScrollPropagation(ovl);
+  const ft=document.querySelector("footer"), conf=document.querySelector("header .conf"), intro=document.querySelector("header .intro");
+  ft.insertBefore(intro, ft.firstChild); ft.insertBefore(conf, ft.firstChild);
+  map.dragging.disable();
+  const h=document.createElement("div"); h.className="mhint"; h.textContent="Dwa palce: przesuwanie i przybliżanie mapy"; document.getElementById("mapwrap").appendChild(h);
+  layout();
+}
 
 
 /* ---- list + feed ---- */
