@@ -63,6 +63,7 @@ footer b{color:var(--ink)}
 .mk{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.45);position:relative}
 .mk.closed{background:var(--closed)} .mk.open{background:var(--open)} .mk.limit{background:var(--limit)} .mk.removed{background:var(--removed)}
 .mk.cmp{background:var(--cmp);border-radius:8px;width:auto;min-width:26px;padding:0 4px;height:26px;font-size:13px}
+.mk.cmpb{white-space:nowrap;width:max-content;margin:0 auto;padding:0 8px;font-size:12.5px;height:24px}
 .cmpbox{border-left:3px solid var(--cmp);background:#fff6f0}
 .mk.alt{opacity:.92;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 .mk.alt::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px dashed rgba(31,122,74,.55)}
@@ -112,7 +113,7 @@ footer b{color:var(--ink)}
 <header>
   <h1>PL stations crisis map</h1>
   <div class="conf">CONFIDENTIAL · internal use only · do not share outside the company</div>
-  <div class="sub"><b>Map of changes:</b> it shows only the stations that the development team reported in Our Prices and Handlowy PL (closed, reopened, limited, discounts removed), and complaints that colleagues repeat in Handlowy PL. Period <span id="period"></span>.</div>
+  <div class="sub"><b>Map of changes:</b> it shows only the stations that the development team reported in Teams and complaints that colleagues repeat in Handlowy PL.</div>
   <div class="sub" style="margin-top:4px"><b style="color:var(--ink)">Updated <span id="checked"></span></b><span class="age" id="age"></span></div>
   <div class="pills" id="pills"></div>
 </header>
@@ -149,7 +150,7 @@ const D = {
   "title": "PL stations crisis map",
   "source_chat": "internal reports",
   "period": "15.12.2026 - 21.12.2026",
-  "checked_at": "2026-12-21T16:15:00Z",
+  "checked_at": "2026-12-21T16:20:00Z",
   "last_report_at": "2026-12-21T11:48:23Z",
   "complaint_rule": "Only station-specific complaints (station code): availability, closure/opening, fuel limits, card not accepted. Shown when 2 or more colleagues in Handlowy PL report the same station problem."
  },
@@ -943,6 +944,7 @@ const D = {
      "chat": "handlowy"
     }
    ],
+   "tip": "above",
    "people": 2,
    "repeated": true,
    "first_ts": "2026-12-16T09:41:27.155Z",
@@ -1012,7 +1014,7 @@ const active = new Set(["closed","open","limit","removed"]);
 let selected = null;
 const CLUSTER_Z = 9;
 
-document.getElementById("period").textContent = D.meta.period;
+
 document.getElementById("checked").textContent = dots(fmtFull.format(new Date(D.meta.checked_at))) + " (Warsaw)";
 function setAge(){
   const h = (Date.now() - lastRep)/3600e3, el = document.getElementById("age");
@@ -1074,9 +1076,10 @@ function popup(s){
 }
 D.stations.forEach(s=>{
   const m = L.marker([s.lat,s.lon],{icon:icon(s),riseOnHover:true,zIndexOffset:s.status==="closed"?500:0}).addTo(map);
-  m.bindTooltip(s.code,{permanent:true,direction:s.tip||"right",className:"code-tip",offset:[s.tip==="left"?-12:s.tip==="right"?12:0,s.tip==="top"?-12:s.tip==="bottom"?12:0]});
+  m.bindTooltip(s.code,{permanent:true,interactive:true,direction:s.tip||"right",className:"code-tip",offset:[s.tip==="left"?-12:s.tip==="right"?12:0,s.tip==="top"?-12:s.tip==="bottom"?12:0]});
   m.bindPopup(()=>popup(s),{autoPanPadding:[40,40]});
   m.on("click",()=>select(s.code,false));
+  m.getTooltip().on("click",()=>select(s.code,false));
   markers[s.code] = m;
 });
 map.on("zoomend",()=>document.getElementById("map").classList.toggle("labels",map.getZoom()>=CLUSTER_Z));
@@ -1139,7 +1142,10 @@ function select(code,fly){
   refresh();
   if(fly){ map.flyTo([s.lat,s.lon],Math.max(map.getZoom(),10),{duration:.7}); map.once("moveend",()=>markers[code].openPopup()); }
   else markers[code].openPopup();
-  const row = document.querySelector('.row[data-code="'+code+'"]'); if(row) row.scrollIntoView({block:"nearest"});
+  /* 21.12.2026: na telefonie lista jest pod mapa - nie przewijac strony w dol, tylko otworzyc karte stacji */
+  const mobile = window.matchMedia("(max-width:900px)").matches;
+  if(!mobile){ const row = document.querySelector('.row[data-code="'+code+'"]'); if(row) row.scrollIntoView({block:"nearest"}); }
+  else if(fly){ document.getElementById("mapwrap").scrollIntoView({behavior:"smooth",block:"start"}); }
 }
 
 /* ---- complaints (repeated in Handlowy PL) ---- */
@@ -1152,8 +1158,11 @@ function cmpPopup(c){
    + '<details style="margin-top:6px"><summary class="small">Messages in Handlowy PL ('+c.items.length+')</summary><ul>'+it+'</ul></details></div>';
 }
 CMP.forEach(c=>{
-  if(c.lat==null) return;
-  const m = L.marker([c.lat,c.lon],{icon:L.divIcon({className:"",html:'<div class="mk cmp">‼'+c.people+'</div>',iconSize:[30,26],iconAnchor:[15,13]}),zIndexOffset:1200,riseOnHover:true});
+  /* 21.12.2026: metka skargi przy samej stacji (pod nia albo nad nia - pole tip "above") i z numerem stacji; nie wychodzi za ekran telefonu */
+  const st = c.code && byCode[c.code];
+  const pos = st ? [st.lat,st.lon] : (c.lat!=null ? [c.lat,c.lon] : null);
+  if(!pos) return;
+  const m = L.marker(pos,{icon:L.divIcon({className:"",html:'<div class="mk cmp cmpb">‼'+c.people+(c.code?' '+c.code:'')+'</div>',iconSize:[st?110:34,24],iconAnchor:st?(c.tip==="above"?[55,44]:[55,-18]):[15,13]}),zIndexOffset:1200,riseOnHover:true});
   m.bindTooltip("Complaints"+(c.code?" · "+c.code:""),{direction:"top",offset:[0,-12]});
   m.bindPopup(()=>cmpPopup(c),{autoPanPadding:[40,40]}); m.addTo(cmpLayer); cmpMarkers[c.id]=m;
 });
@@ -1163,7 +1172,8 @@ function renderCmp(){
   document.getElementById("cmph").style.display = CMP.length?"":"none";
   host.innerHTML = cmpOn ? CMP.map(c=>'<div class="row cmpbox" data-c="'+c.id+'"><span class="dot cmp">‼</span><div><div><span class="code">'+esc(c.title)+'</span> <span class="meta">'+(c.code||'no single station')+'</span></div><div class="meta">'+c.people+' colleagues · last '+t(c.last_ts)+'</div><div class="act">'+esc(c.summary)+'</div></div></div>').join("") : "";
   host.querySelectorAll("[data-c]").forEach(r=>r.onclick=()=>{const c=CMP.find(x=>x.id===r.dataset.c), m=cmpMarkers[c.id];
-    if(m){ map.flyTo(m.getLatLng(),Math.max(map.getZoom(),9),{duration:.7}); map.once("moveend",()=>m.openPopup()); }
+    if(window.matchMedia("(max-width:900px)").matches) document.getElementById("mapwrap").scrollIntoView({behavior:"smooth",block:"start"});
+    if(m){ map.flyTo(m.getLatLng(),Math.max(map.getZoom(),11),{duration:.7}); map.once("moveend",()=>m.openPopup()); }
     else L.popup({maxWidth:340}).setLatLng(map.getCenter()).setContent(cmpPopup(c)).openOn(map);});
 }
 
