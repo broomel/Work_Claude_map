@@ -175,8 +175,8 @@ const D = {
   "title": "PL stations crisis map",
   "source_chat": "internal reports",
   "period": "15.12.2026 - 21.12.2026",
-  "checked_at": "2026-12-22T16:01:00Z",
-  "last_report_at": "2026-12-22T15:28:58Z",
+  "checked_at": "2026-12-22T16:30:51Z",
+  "last_report_at": "2026-12-22T16:21:40Z",
   "complaint_rule": "Only station-specific complaints (station code): availability, closure/opening, fuel limits, card not accepted. Shown when 2 or more colleagues in Handlowy PL report the same station problem."
  },
  "regions": [
@@ -423,8 +423,10 @@ const D = {
    "status": "closed",
    "basis": "reported",
    "since": "2026-12-22T15:28:58Z",
-   "redirect": [],
-   "action": "Sales stopped. Planned reopening of sales at 18:00 (22.12). No alternative given.",
+   "redirect": [
+    "PL4586"
+   ],
+   "action": "Sales stopped until 18:00 (22.12) because of urgent service work. Redirect customers to PL4586.",
    "note": "",
    "history": [
     {
@@ -458,9 +460,17 @@ const D = {
      "by": "Development team",
      "msg": "-",
      "chat": "our"
+    },
+    {
+     "ts": "2026-12-22T16:21:40Z",
+     "text": "Sales stopped until 18:00 because of urgent service work. Redirect to PL4586. The end of the work and the restart of sales will be announced.",
+     "by": "Development team",
+     "msg": "-",
+     "chat": "our",
+     "text_pl": "Sprzedaż wstrzymana do godz. 18:00 z powodu pilnych prac serwisowych. Kierować klientów na PL4586. O zakończeniu prac i wznowieniu sprzedaży będzie informacja."
     }
    ],
-   "action_pl": "Sprzedaż wstrzymana. Planowane otwarcie sprzedaży o godz. 18:00 (22.12). Brak wskazanej alternatywy.",
+   "action_pl": "Sprzedaż wstrzymana do godz. 18:00 (22.12) z powodu pilnych prac serwisowych. Kierować klientów na PL4586.",
    "note_pl": ""
   },
   {
@@ -475,7 +485,7 @@ const D = {
    "basis": "alternative",
    "since": "2026-12-15T10:34:44+01:00",
    "redirect": [],
-   "action": "Named as an alternative to PL6700.",
+   "action": "Named as an alternative to PL6700 and PL6699.",
    "note": "",
    "history": [
     {
@@ -485,9 +495,17 @@ const D = {
      "msg": "-",
      "chat": "our",
      "text_pl": "Wskazana jako alternatywa dla PL6700 (od 15.12)."
+    },
+    {
+     "ts": "2026-12-22T16:21:40Z",
+     "text": "Named as alternative to PL6699.",
+     "by": "Development team",
+     "msg": "-",
+     "chat": "our",
+     "text_pl": "Wskazana jako alternatywa dla PL6699."
     }
    ],
-   "action_pl": "Wskazana jako alternatywa dla PL6700.",
+   "action_pl": "Wskazana jako alternatywa dla PL6700 i PL6699.",
    "note_pl": ""
   },
   {
