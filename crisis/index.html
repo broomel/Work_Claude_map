@@ -157,7 +157,7 @@ footer b{color:var(--ink)}
   </aside>
 </div>
 <footer>
-  <b>How to read this map.</b> Red line = development team recommendation for customers of a station with a problem. Grey line = station with a similar price, shown only where the development team named no alternative. Select a station to see the lines. Pulsing = status changed in the last 24 hours. Positions are approximate (nearest town). The map shows only the stations that the development team named in Teams since 15.12.2026. A complaint is shown when two or more colleagues in Handlowy PL report the same problem at one station.
+  <b>How to read this map.</b> Red line = development team recommendation for customers of a station with a problem. Grey line = station with a similar price, shown only where the development team named no alternative. Select a station to see the lines. Pulsing = status changed in the last 24 hours. Positions are approximate (nearest town). The map shows only the stations that the development team named in Teams since 15.12.2026. A complaint is shown when two or more colleagues in Handlowy PL report the same problem at one station; it stays on the map for 24 hours after the last message.
   <br><b>Update rule.</b> The map is checked every hour and rebuilt after every new station report from the development team or a new repeated complaint.
 </footer>
 </div>
@@ -168,7 +168,7 @@ const D = {
   "title": "PL stations crisis map",
   "source_chat": "internal reports",
   "period": "15.12.2026 - 21.12.2026",
-  "checked_at": "2026-12-22T07:44:00Z",
+  "checked_at": "2026-12-22T07:45:00Z",
   "last_report_at": "2026-12-21T11:48:23Z",
   "complaint_rule": "Only station-specific complaints (station code): availability, closure/opening, fuel limits, card not accepted. Shown when 2 or more colleagues in Handlowy PL report the same station problem."
  },
@@ -1589,7 +1589,7 @@ function select(code,fly){
 }
 
 /* ---- complaints (repeated in Handlowy PL) ---- */
-const CMP = (D.complaints||[]).filter(c=>c.repeated);
+const CMP = (D.complaints||[]).filter(c=>c.repeated && Date.now()-new Date(c.last_ts).getTime() < 24*3600e3); /* 22.12.2026 (wlasciciel): skarga widoczna 24 h od ostatniej wiadomosci */
 let cmpOn = true; const cmpLayer = L.layerGroup().addTo(map), cmpMarkers = {};
 function cmpPopup(c){
   const it = c.items.slice().reverse().map(h=>'<li><b>'+t(h.ts)+'</b> '+esc(h.text)+' <span class="small">· '+esc(h.by)+(h.msg&&h.msg!=="-"&&link(h)?' · <a target="_blank" rel="noopener" href="'+link(h)+h.msg+TEAMS_Q+'">open</a>':"")+'</span></li>').join("");
