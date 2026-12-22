@@ -174,8 +174,8 @@ const D = {
   "title": "PL stations crisis map",
   "source_chat": "internal reports",
   "period": "15.12.2026 - 21.12.2026",
-  "checked_at": "2026-12-22T16:01:00Z",
-  "last_report_at": "2026-12-22T15:28:58Z",
+  "checked_at": "2026-12-22T18:13:31Z",
+  "last_report_at": "2026-12-22T17:53:46Z",
   "complaint_rule": "Only station-specific complaints (station code): availability, closure/opening, fuel limits, card not accepted. Shown when 2 or more colleagues in Handlowy PL report the same station problem."
  },
  "regions": [
@@ -422,8 +422,10 @@ const D = {
    "status": "closed",
    "basis": "reported",
    "since": "2026-12-22T15:28:58Z",
-   "redirect": [],
-   "action": "Sprzedaż wstrzymana. Planowane otwarcie sprzedaży o godz. 18:00 (22.12). Brak wskazanej alternatywy.",
+   "redirect": [
+    "PL4586"
+   ],
+   "action": "Sprzedaż wstrzymana do godz. 18:00 (22.12) z powodu pilnych prac serwisowych. Kierować klientów na PL4586.",
    "note": "",
    "history": [
     {
@@ -457,9 +459,17 @@ const D = {
      "by": "Dział rozwoju",
      "msg": "-",
      "chat": "our"
+    },
+    {
+     "ts": "2026-12-22T16:21:40Z",
+     "text": "Sprzedaż wstrzymana do godz. 18:00 z powodu pilnych prac serwisowych. Kierować klientów na PL4586. O zakończeniu prac i wznowieniu sprzedaży będzie informacja.",
+     "by": "Dział rozwoju",
+     "msg": "-",
+     "chat": "our",
+     "text_pl": "Sprzedaż wstrzymana do godz. 18:00 z powodu pilnych prac serwisowych. Kierować klientów na PL4586. O zakończeniu prac i wznowieniu sprzedaży będzie informacja."
     }
    ],
-   "action_pl": "Sprzedaż wstrzymana. Planowane otwarcie sprzedaży o godz. 18:00 (22.12). Brak wskazanej alternatywy.",
+   "action_pl": "Sprzedaż wstrzymana do godz. 18:00 (22.12) z powodu pilnych prac serwisowych. Kierować klientów na PL4586.",
    "note_pl": ""
   },
   {
@@ -474,7 +484,7 @@ const D = {
    "basis": "alternative",
    "since": "2026-12-15T10:34:44+01:00",
    "redirect": [],
-   "action": "Wskazana jako alternatywa dla PL6700.",
+   "action": "Paliwo jest na stacji (22.12). Wskazana jako alternatywa dla PL6700 i PL6699.",
    "note": "",
    "history": [
     {
@@ -484,9 +494,25 @@ const D = {
      "msg": "-",
      "chat": "our",
      "text_pl": "Wskazana jako alternatywa dla PL6700 (od 15.12)."
+    },
+    {
+     "ts": "2026-12-22T16:21:40Z",
+     "text": "Wskazana jako alternatywa dla PL6699.",
+     "by": "Dział rozwoju",
+     "msg": "-",
+     "chat": "our",
+     "text_pl": "Wskazana jako alternatywa dla PL6699."
+    },
+    {
+     "ts": "2026-12-22T17:53:46Z",
+     "text": "Paliwo jest na stacji. Kierować klientów na PL4586.",
+     "text_pl": "Paliwo jest na stacji. Kierować klientów na PL4586.",
+     "by": "Dział rozwoju",
+     "msg": "-",
+     "chat": "handlowy"
     }
    ],
-   "action_pl": "Wskazana jako alternatywa dla PL6700.",
+   "action_pl": "Paliwo jest na stacji (22.12). Wskazana jako alternatywa dla PL6700 i PL6699.",
    "note_pl": ""
   },
   {
@@ -560,7 +586,7 @@ const D = {
    "basis": "alternative",
    "since": "2026-12-19T17:45:07+01:00",
    "redirect": [],
-   "action": "Wskazana jako alternatywa dla PL868.",
+   "action": "Stanowisko 1 nieczynne (awaria nalewaka). Wskazana jako alternatywa dla PL868.",
    "note": "",
    "history": [
     {
@@ -570,9 +596,17 @@ const D = {
      "msg": "-",
      "chat": "our",
      "text_pl": "Wskazana jako alternatywa dla PL868."
+    },
+    {
+     "ts": "2026-12-22T17:46:56Z",
+     "text": "Stanowisko 1 nieczynne - awaria nalewaka. O usunięciu usterki i ponownym otwarciu stanowiska będzie informacja.",
+     "by": "Dział rozwoju",
+     "msg": "-",
+     "chat": "our",
+     "text_pl": "Stanowisko 1 nieczynne - awaria nalewaka. O usunięciu usterki i ponownym otwarciu stanowiska będzie informacja."
     }
    ],
-   "action_pl": "Wskazana jako alternatywa dla PL868.",
+   "action_pl": "Stanowisko 1 nieczynne (awaria nalewaka). Wskazana jako alternatywa dla PL868.",
    "note_pl": ""
   },
   {
@@ -1334,15 +1368,23 @@ const D = {
      "msg": "-",
      "chat": "handlowy",
      "text_pl": "Potwierdzam, moi klienci też to zgłaszają. Kiedy będzie dostawa?"
+    },
+    {
+     "ts": "2026-12-22T17:28:18.647Z",
+     "by": "Dział sprzedaży",
+     "text": "Klienci zgłaszają brak paliwa na PL6699 i PL4586. Czy na PL4586 jest paliwo?",
+     "text_pl": "Klienci zgłaszają brak paliwa na PL6699 i PL4586. Czy na PL4586 jest paliwo?",
+     "msg": "-",
+     "chat": "handlowy"
     }
    ],
    "title_pl": "Brak paliwa i kolejki",
    "summary_pl": "Klienci zgłaszają brak paliwa i długie kolejki na PL6699 Żarska Wieś, głównej alternatywie dla PL6700.",
    "answer_pl": "16.12: stacja działa, produkt w zbiorniku. 18.12: dostawca opóźniony, dostawa lada moment. 19.12: nowe szybkie dystrybutory (tankowanie dwustronne).",
-   "people": 4,
+   "people": 5,
    "repeated": true,
    "first_ts": "2026-12-16T08:20:43.191Z",
-   "last_ts": "2026-12-18T07:43:22.125Z"
+   "last_ts": "2026-12-22T17:28:18.647Z"
   },
   {
    "id": "c_pl6700",
@@ -1430,6 +1472,32 @@ const D = {
    "repeated": false,
    "first_ts": "2026-12-21T15:14:59.641Z",
    "last_ts": "2026-12-21T15:14:59.641Z"
+  },
+  {
+   "id": "c_pl4586",
+   "code": "PL4586",
+   "title": "Brak paliwa",
+   "title_pl": "Brak paliwa",
+   "lat": 51.23726,
+   "lon": 15.2471,
+   "summary": "Klienci zgłaszają brak paliwa na PL4586 Godzieszów, alternatywie dla PL6699.",
+   "summary_pl": "Klienci zgłaszają brak paliwa na PL4586 Godzieszów, alternatywie dla PL6699.",
+   "answer": "22.12: paliwo jest na stacji; kierować klientów na PL4586.",
+   "answer_pl": "22.12: paliwo jest na stacji; kierować klientów na PL4586.",
+   "items": [
+    {
+     "ts": "2026-12-22T17:28:18.647Z",
+     "by": "Dział sprzedaży",
+     "text": "Klienci zgłaszają brak paliwa na PL6699 i PL4586. Czy na PL4586 jest paliwo?",
+     "text_pl": "Klienci zgłaszają brak paliwa na PL6699 i PL4586. Czy na PL4586 jest paliwo?",
+     "msg": "-",
+     "chat": "handlowy"
+    }
+   ],
+   "people": 1,
+   "repeated": false,
+   "first_ts": "2026-12-22T17:28:18.647Z",
+   "last_ts": "2026-12-22T17:28:18.647Z"
   }
  ],
  "news": [

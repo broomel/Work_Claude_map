@@ -175,8 +175,8 @@ const D = {
   "title": "PL stations crisis map",
   "source_chat": "internal reports",
   "period": "15.12.2026 - 21.12.2026",
-  "checked_at": "2026-12-22T16:30:51Z",
-  "last_report_at": "2026-12-22T16:21:40Z",
+  "checked_at": "2026-12-22T18:13:31Z",
+  "last_report_at": "2026-12-22T17:53:46Z",
   "complaint_rule": "Only station-specific complaints (station code): availability, closure/opening, fuel limits, card not accepted. Shown when 2 or more colleagues in Handlowy PL report the same station problem."
  },
  "regions": [
@@ -485,7 +485,7 @@ const D = {
    "basis": "alternative",
    "since": "2026-12-15T10:34:44+01:00",
    "redirect": [],
-   "action": "Named as an alternative to PL6700 and PL6699.",
+   "action": "Fuel available at the station (22.12). Named as an alternative to PL6700 and PL6699.",
    "note": "",
    "history": [
     {
@@ -503,9 +503,17 @@ const D = {
      "msg": "-",
      "chat": "our",
      "text_pl": "Wskazana jako alternatywa dla PL6699."
+    },
+    {
+     "ts": "2026-12-22T17:53:46Z",
+     "text": "Fuel available at the station. Redirect customers to PL4586.",
+     "text_pl": "Paliwo jest na stacji. Kierować klientów na PL4586.",
+     "by": "Development team",
+     "msg": "-",
+     "chat": "handlowy"
     }
    ],
-   "action_pl": "Wskazana jako alternatywa dla PL6700 i PL6699.",
+   "action_pl": "Paliwo jest na stacji (22.12). Wskazana jako alternatywa dla PL6700 i PL6699.",
    "note_pl": ""
   },
   {
@@ -579,7 +587,7 @@ const D = {
    "basis": "alternative",
    "since": "2026-12-19T17:45:07+01:00",
    "redirect": [],
-   "action": "Named as an alternative to PL868.",
+   "action": "Position 1 out of service (dispenser failure). Named as an alternative to PL868.",
    "note": "",
    "history": [
     {
@@ -589,9 +597,17 @@ const D = {
      "msg": "-",
      "chat": "our",
      "text_pl": "Wskazana jako alternatywa dla PL868."
+    },
+    {
+     "ts": "2026-12-22T17:46:56Z",
+     "text": "Position 1 out of service: dispenser failure. The repair and the reopening of the position will be announced.",
+     "by": "Development team",
+     "msg": "-",
+     "chat": "our",
+     "text_pl": "Stanowisko 1 nieczynne - awaria nalewaka. O usunięciu usterki i ponownym otwarciu stanowiska będzie informacja."
     }
    ],
-   "action_pl": "Wskazana jako alternatywa dla PL868.",
+   "action_pl": "Stanowisko 1 nieczynne (awaria nalewaka). Wskazana jako alternatywa dla PL868.",
    "note_pl": ""
   },
   {
@@ -1353,15 +1369,23 @@ const D = {
      "msg": "-",
      "chat": "handlowy",
      "text_pl": "Potwierdzam, moi klienci też to zgłaszają. Kiedy będzie dostawa?"
+    },
+    {
+     "ts": "2026-12-22T17:28:18.647Z",
+     "by": "Sales team",
+     "text": "Customers report no fuel at PL6699 and PL4586. Is there fuel at PL4586?",
+     "text_pl": "Klienci zgłaszają brak paliwa na PL6699 i PL4586. Czy na PL4586 jest paliwo?",
+     "msg": "-",
+     "chat": "handlowy"
     }
    ],
    "title_pl": "Brak paliwa i kolejki",
    "summary_pl": "Klienci zgłaszają brak paliwa i długie kolejki na PL6699 Żarska Wieś, głównej alternatywie dla PL6700.",
    "answer_pl": "16.12: stacja działa, produkt w zbiorniku. 18.12: dostawca opóźniony, dostawa lada moment. 19.12: nowe szybkie dystrybutory (tankowanie dwustronne).",
-   "people": 4,
+   "people": 5,
    "repeated": true,
    "first_ts": "2026-12-16T08:20:43.191Z",
-   "last_ts": "2026-12-18T07:43:22.125Z"
+   "last_ts": "2026-12-22T17:28:18.647Z"
   },
   {
    "id": "c_pl6700",
@@ -1449,6 +1473,32 @@ const D = {
    "repeated": false,
    "first_ts": "2026-12-21T15:14:59.641Z",
    "last_ts": "2026-12-21T15:14:59.641Z"
+  },
+  {
+   "id": "c_pl4586",
+   "code": "PL4586",
+   "title": "No fuel",
+   "title_pl": "Brak paliwa",
+   "lat": 51.23726,
+   "lon": 15.2471,
+   "summary": "Customers report no fuel at PL4586 Godzieszow, the alternative to PL6699.",
+   "summary_pl": "Klienci zgłaszają brak paliwa na PL4586 Godzieszów, alternatywie dla PL6699.",
+   "answer": "22.12: fuel available at the station; redirect customers to PL4586.",
+   "answer_pl": "22.12: paliwo jest na stacji; kierować klientów na PL4586.",
+   "items": [
+    {
+     "ts": "2026-12-22T17:28:18.647Z",
+     "by": "Sales team",
+     "text": "Customers report no fuel at PL6699 and PL4586. Is there fuel at PL4586?",
+     "text_pl": "Klienci zgłaszają brak paliwa na PL6699 i PL4586. Czy na PL4586 jest paliwo?",
+     "msg": "-",
+     "chat": "handlowy"
+    }
+   ],
+   "people": 1,
+   "repeated": false,
+   "first_ts": "2026-12-22T17:28:18.647Z",
+   "last_ts": "2026-12-22T17:28:18.647Z"
   }
  ],
  "news": [
