@@ -65,6 +65,8 @@ footer b{color:var(--ink)}
 .mk.cmp{background:var(--cmp);border-radius:8px;width:auto;min-width:26px;padding:0 4px;height:26px;font-size:13px}
 .mk.cmpb{white-space:nowrap;width:max-content;margin:0 auto;padding:0 8px;font-size:12.5px;height:24px}
 .cmpbox{border-left:3px solid var(--cmp);background:#fff6f0}
+.newsbox{border-left:3px solid #2f6fd6;background:#f1f6ff;padding:8px 10px;border-radius:6px;margin:0 0 8px;font-size:13px;line-height:1.4}
+.newsbox time{display:block;font-size:11.5px;color:var(--mute);margin-bottom:2px}
 .mk.alt{opacity:.92;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 
 .mk.new::before{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--closed);animation:pulse 1.8s ease-out infinite}
@@ -148,6 +150,8 @@ footer b{color:var(--ink)}
     </div>
   </div>
   <aside class="side">
+    <h2 id="newsh">News</h2>
+    <div id="news"></div>
     <h2 id="cmph">Repeated complaints (Handlowy PL)</h2>
     <div id="cmplist"></div>
     <h2>Stations by region</h2>
@@ -168,8 +172,8 @@ const D = {
   "title": "PL stations crisis map",
   "source_chat": "internal reports",
   "period": "15.12.2026 - 21.12.2026",
-  "checked_at": "2026-12-22T10:51:00Z",
-  "last_report_at": "2026-12-21T11:48:23Z",
+  "checked_at": "2026-12-22T15:56:00Z",
+  "last_report_at": "2026-12-22T12:54:09Z",
   "complaint_rule": "Only station-specific complaints (station code): availability, closure/opening, fuel limits, card not accepted. Shown when 2 or more colleagues in Handlowy PL report the same station problem."
  },
  "regions": [
@@ -1417,6 +1421,16 @@ const D = {
    "first_ts": "2026-12-21T15:14:59.641Z",
    "last_ts": "2026-12-21T15:14:59.641Z"
   }
+ ],
+ "news": [
+  {
+   "ts": "2026-12-22T12:54:09Z",
+   "text": "Our card is accepted at all stations of the Olma network.",
+   "text_pl": "Nasza karta jest akceptowana na całej sieci stacji Olma.",
+   "by": "Development team",
+   "msg": "-",
+   "chat": "handlowy"
+  }
  ]
 };
 const TEAMS = "";
@@ -1673,7 +1687,13 @@ function renderFeed(){
   const list = Object.values(g).filter(e=>e.msg && !/sales\)/.test(e.by)).sort((a,b)=>+new Date(b.ts)-+new Date(a.ts)).slice(0,14);
   document.getElementById("feed").innerHTML = list.map(e=>'<div class="ev"><time>'+t(e.ts)+' · '+esc(e.by)+'</time><b>'+e.codes.join(", ")+'</b>: '+esc(e.text)+(link(e)?' <a target="_blank" rel="noopener" href="'+link(e)+e.msg+TEAMS_Q+'">open</a>':'')+'</div>').join("");
 }
-renderFeed(); renderCmp(); refresh();
+/* 22.12.2026 (wlasciciel): aktualnosci - komunikaty dzialu rozwoju o calej sieci, bez jednej stacji */
+function renderNews(){
+  const N=(D.news||[]).slice().sort((a,b)=>+new Date(b.ts)-+new Date(a.ts));
+  document.getElementById("newsh").style.display=N.length?"":"none";
+  document.getElementById("news").innerHTML=N.map(e=>'<div class="newsbox"><time>'+t(e.ts)+' · '+esc(e.by)+'</time>'+esc(e.text)+(link(e)&&e.msg&&e.msg!=="-"?' <a target="_blank" rel="noopener" href="'+link(e)+e.msg+TEAMS_Q+'">open</a>':'')+'</div>').join("");
+}
+renderNews(); renderFeed(); renderCmp(); refresh();
 /* Ikona na ekranie telefonu: przy powrocie do strony i co 10 minut sprawdza counts.json; nowa wersja - przeladowanie
    (jak mapa cen). Ta sama stala ikona - zawsze aktualne dane. */
 (function(){
