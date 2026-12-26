@@ -1,11 +1,11 @@
 {
- "updated": "26.12.2026 11:12",
- "checked_at": "2026-12-26T10:12:52Z",
+ "updated": "26.12.2026 21:30",
+ "checked_at": "2026-12-26T20:30:38Z",
  "last_report_at": "2026-12-26T10:09:30Z",
  "closed": 2,
- "open": 19,
- "fuel_limit": 0,
+ "open": 18,
+ "fuel_limit": 1,
  "discounts_removed": 8,
  "repeated_complaints": 0,
- "data": "a1e91dbd336a"
+ "data": "df0a272d4f88"
 }
